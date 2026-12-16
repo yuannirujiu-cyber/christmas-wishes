@@ -364,6 +364,39 @@ nav {
   color: var(--sun);
   border-color: var(--sun);
 }
+/* A mobile music invitation occupies the verse line, never covering the tree or the author's name. */
+#musicPrompt {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 820px) {
+  .await-music #verse {
+    visibility: hidden;
+  }
+  .await-music #musicPrompt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-height: 2.65em;
+    padding: 0 1.25em;
+    border-radius: 99px;
+    border: 1px solid #ffda9266;
+    color: var(--sun);
+    background: #102540d9;
+    box-shadow: 0 0 19px #f3c47714;
+    letter-spacing: 0.06em;
+    pointer-events: auto;
+    text-indent: 0;
+  }
+  .await-music #music {
+    border-color: var(--sun);
+    color: var(--sun);
+  }
+}
 @keyframes beat {
   from {
     transform: scaleY(0.2);
@@ -515,6 +548,7 @@ h1 {
   margin-left: -0.31em;
 }
 .message p {
+  position: relative;
   margin-top: clamp(11px, 1.8vh, 22px);
   font-size: clamp(15px, 1.17vw, 21px);
   color: #e8ebf3;

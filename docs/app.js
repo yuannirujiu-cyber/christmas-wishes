@@ -72,6 +72,89 @@ function setTool(el, title, state) {
   el.setAttribute('aria-label', title);
   el.setAttribute('aria-pressed', String(state));
 }
+function initMusic() {
+  const sound = $('#musicBox');
+  const button = $('#music');
+  const prompt = $('#musicPrompt');
+  const gestures = ['click', 'touchend', 'keydown'];
+  let waiting = true;
+  let hintTimer;
+
+  function offerMusic() {
+    if (!waiting || document.hidden) return;
+    scene.classList.add('await-music');
+    prompt.hidden = false;
+  }
+
+  function stopWaiting() {
+    waiting = false;
+    sound.autoplay = false;
+    clearTimeout(hintTimer);
+    prompt.hidden = true;
+    scene.classList.remove('await-music');
+    for (const type of gestures) document.removeEventListener(type, onGesture, true);
+    document.removeEventListener('visibilitychange', tryAutoplay);
+    document.removeEventListener('WeixinJSBridgeReady', tryAutoplay);
+  }
+
+  function syncPlaying() {
+    if (sound.paused) return;
+    stopWaiting();
+    setTool(button, '暂停音乐', true);
+  }
+
+  async function play(manual = false) {
+    try {
+      await sound.play();
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      if (manual) notify('未能播放音乐，请检查媒体音量和浏览器的声音设置。');
+      else offerMusic();
+    }
+  }
+
+  function tryAutoplay() {
+    if (!waiting || document.hidden) return;
+    clearTimeout(hintTimer);
+    // Some webviews leave the first play() pending instead of rejecting it.
+    hintTimer = setTimeout(offerMusic, 1500);
+    play();
+  }
+
+  function onGesture(event) {
+    if (!waiting || !event.isTrusted || button.contains(event.target)) return;
+    if (
+      event.type === 'keydown' &&
+      (event.key === 'Escape' || event.metaKey || event.ctrlKey || event.altKey)
+    )
+      return;
+    // Call directly inside the gesture, even when the initial play promise is still pending.
+    play(prompt.contains(event.target));
+  }
+
+  sound.addEventListener('playing', syncPlaying);
+  sound.addEventListener('pause', () => setTool(button, '播放音乐', false));
+  button.onclick = () => {
+    if (sound.paused || waiting) {
+      play(true);
+    } else {
+      sound.pause();
+      notify('音乐已暂停');
+    }
+  };
+  if (!sound.paused && sound.readyState >= 3) {
+    syncPlaying();
+    return;
+  }
+  // Register before attempting playback; keep listening until audio really starts.
+  for (const type of gestures)
+    document.addEventListener(type, onGesture, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', tryAutoplay);
+  document.addEventListener('WeixinJSBridgeReady', tryAutoplay, { once: true });
+  tryAutoplay();
+}
+initMusic();
+
 function snowing(on) {
   night.setSnow(on);
   setTool($('#snow'), on ? '关闭飘雪' : '开启飘雪', on);
@@ -84,56 +167,6 @@ $('#snow').onclick = () => {
   storage.write('noel.snow', next);
   notify(next ? '已开启飘雪' : '已关闭飘雪', 1500);
 };
-function initMusic() {
-  const sound = $('#musicBox');
-  const button = $('#music');
-  const gestures = ['click', 'touchend', 'keydown'];
-
-  function stopWaiting() {
-    for (const type of gestures) document.removeEventListener(type, onGesture, true);
-  }
-  function onGesture(event) {
-    // Let the music button handle its own tap so it can't immediately undo playback.
-    if (!event.isTrusted || button.contains(event.target)) return;
-    if (
-      event.type === 'keydown' &&
-      (event.key === 'Escape' || event.metaKey || event.ctrlKey || event.altKey)
-    )
-      return;
-    stopWaiting();
-    play();
-  }
-  async function play(autoplay = false) {
-    try {
-      await sound.play();
-    } catch (error) {
-      if (error.name === 'AbortError') return;
-      if (autoplay && error.name === 'NotAllowedError') {
-        // Keep the real play state visible until a gesture permits audible playback.
-        for (const type of gestures)
-          document.addEventListener(type, onGesture, { capture: true, passive: true });
-      } else {
-        notify('浏览器未能播放音乐，请检查声音权限。');
-      }
-    }
-  }
-  sound.addEventListener('playing', () => {
-    stopWaiting();
-    setTool(button, '暂停音乐', true);
-  });
-  sound.addEventListener('pause', () => setTool(button, '播放音乐', false));
-  button.onclick = () => {
-    stopWaiting();
-    if (sound.paused) play();
-    else {
-      sound.pause();
-      notify('音乐已暂停');
-    }
-  };
-  play(true);
-}
-initMusic();
-
 if (document.fullscreenEnabled) {
   const btn = $('#full');
   btn.hidden = false;
