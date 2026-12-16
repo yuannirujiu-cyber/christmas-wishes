@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 246" fill="none">
+  <defs>
+    <linearGradient id="ruby" x1=".86" y1="1" x2=".12" y2="0">
+      <stop stop-color="#821233"/><stop offset=".64" stop-color="#d62b3e"/><stop offset="1" stop-color="#ff7065"/>
+    </linearGradient>
+    <linearGradient id="wine" x1="0" y1=".8" x2=".8" y2=".08">
+      <stop stop-color="#570c2b"/><stop offset="1" stop-color="#c82835"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2=".23">
+      <stop stop-color="#a96519"/><stop offset=".19" stop-color="#ffcc68"/><stop offset=".42" stop-color="#fff4c1"/><stop offset=".76" stop-color="#f6b64d"/><stop offset="1" stop-color="#ce7d22"/>
+    </linearGradient>
+    <linearGradient id="satin" x2=".8" y2="1">
+      <stop stop-color="#fffbd0"/><stop offset=".36" stop-color="#ffcd68"/><stop offset=".61" stop-color="#da8726"/><stop offset="1" stop-color="#ffdb70"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)">
+      <path d="m5 2 .7 2.2L8 5l-2.3.6L5 8l-.6-2.4L2 5l2.4-.8Z" fill="#ffdc8c" opacity=".63"/>
+    </pattern>
+    <g id="loop">
+      <path d="M128 75C85 74 29 42 69 28c35-13 49 29 59 47Z" fill="#b46b12"/>
+      <path d="M128 75C78 43 67 38 52 54 39 38 62 16 79 16c21 0 36 25 49 59Z" fill="url(#satin)" stroke="#fff1a2" stroke-width="1.2"/>
+      <path d="M131 71c-47-7-76-37-77-14 12 18 50 19 77 14Z" fill="url(#gold)"/>
+      <path d="M123 66C94 32 66 20 52 45" stroke="#fff8c4" opacity=".8"/>
+    </g>
+  </defs>
+  <path d="M38 111h184v86q0 7-7 9l-88 26-82-25q-7-2-7-9Z" fill="url(#ruby)"/>
+  <path d="m127 129 95-22v90q0 7-7 9l-88 26Z" fill="url(#wine)"/>
+  <path d="M38 111h184v86q0 7-7 9l-88 26-82-25q-7-2-7-9Z" fill="url(#dots)"/>
+  <path d="m71 116 23 6v100l-23-7Z" fill="url(#gold)"/>
+  <path d="m163 120 23-6v101l-23 7Z" fill="url(#satin)"/>
+  <path d="m38 125 89 26 95-26v-13L38 98Z" fill="#440414" opacity=".45"/>
+  <path d="m29 80 105-24 97 24-104 32Z" fill="#fe6458"/>
+  <path d="m29 80 98 29v36l-94-28q-4-1-4-5Z" fill="url(#ruby)"/>
+  <path d="m127 109 104-29v32q0 4-4 5l-100 28Z" fill="url(#wine)"/>
+  <path d="m29 81 98 28 104-29" stroke="#ff9980"/>
+  <path d="m63 90 103-26 24 5L90 98v36l-27-8Z" fill="url(#satin)"/>
+  <path d="m194 90-99-25-26 6 99 27v36l26-7Z" fill="url(#gold)"/>
+  <path d="M133 70Q81 57 43 96l23-7 5 14q19-26 62-33Z" fill="url(#gold)"/>
+  <path d="M119 73c67 13 34 43 77 61l-6-18 21 4c-24-11-15-64-92-47Z" fill="url(#satin)"/>
+  <use href="#loop"/>
+  <use href="#loop" transform="translate(258 0) scale(-1 1)"/>
+  <rect x="114" y="58" width="30" height="25" rx="9" fill="url(#gold)" stroke="#ffec93"/>
+  <path d="m28 31 3 12 11 3-11 3-3 12-3-12-12-3 12-3Zm192-20 2 8 8 2-8 2-2 8-2-8-8-2 8-2Zm16 147 3 14 13 3-13 3-3 12-3-12-13-3 13-3ZM22 136l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z" fill="#fff2bd"/>
+  <circle cx="14" cy="106" r="2" fill="#ffdf98"/><circle cx="235" cy="50" r="3" fill="#ffe4a4"/><circle cx="231" cy="220" r="2" fill="#ffe3a4"/>
+</svg>

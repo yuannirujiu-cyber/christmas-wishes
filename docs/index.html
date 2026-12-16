@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#040e20" />
+    <title>星愿圣诞 · 愿你如旧(黄躍华)</title>
+    <meta
+      name="description"
+      content="星光落满圣诞树。许一个心愿，拆一份惊喜，写一张专属于你的圣诞贺卡。作者：愿你如旧(黄躍华)。"
+    />
+    <meta property="og:title" content="星愿圣诞 · Merry Christmas" />
+    <meta
+      property="og:description"
+      content="愿今夜的星光，照亮你心底的愿望。来雪夜小镇，收下这份圣诞祝福。"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://yuannirujiu-cyber.github.io/christmas-wishes/assets/cover.jpg"
+    />
+    <link rel="icon" href="assets/star.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/great-vibes.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="effects.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 17.5V5l12-2v12.5M9 9l12-2" />
+        <ellipse cx="5.8" cy="17.7" rx="3.2" ry="2.7" />
+        <ellipse cx="17.8" cy="15.7" rx="3.2" ry="2.7" />
+      </symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24">
+        <path
+          d="M12 1.5v21M9 3.5 12 6l3-2.5M9 20.5l3-2.5 3 2.5M2.9 6.75 21.1 17.25M3.2 10.4l3.6-1.4-.6-3.8m11.6 13.6-.6-3.8 3.6-1.4M2.9 17.25 21.1 6.75M3.2 13.6 6.8 15l-.6 3.8M17.8 5.2 17.2 9l3.6 1.4"
+        />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5" />
+      </symbol>
+      <symbol id="i-shrink" viewBox="0 0 24 24">
+        <path d="M4 9h5V4M20 9h-5V4M9 20v-5H4M15 20v-5h5" />
+      </symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24">
+        <path
+          d="M4 12v9h16v-9M12 8v13M12 8c-1.4-6.6-7-7-7-3.6C5 7 8.8 8 12 8Zm0 0c1.4-6.6 7-7 7-3.6C19 7 15.2 8 12 8Z"
+        />
+        <rect x="2.2" y="8" width="19.6" height="4" rx="1" />
+      </symbol>
+      <symbol id="i-wish" viewBox="0 0 24 24">
+        <path
+          d="M10 3c1.2 7 2.2 8 9 9.5-6.8 1.4-7.8 2.5-9 9.5-1.4-7-2.3-8.1-9-9.5C7.7 11 8.6 10 10 3Z"
+        />
+        <path d="M19 1.5v6m-3-3h6M20 16v5m-2.5-2.5h5" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="2" y="4.5" width="20" height="15" rx="2.6" />
+        <path d="m3 6 7.3 6.1q1.7 1.4 3.4 0L21 6" />
+      </symbol>
+      <symbol id="i-time" viewBox="0 0 24 24">
+        <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" />
+        <path d="M7.5 2v5m9-5v5M3 10h18m-13.5 5h1m3 0h1m3 0h1" />
+      </symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="M10 14 14 10M8 10l-4 4a4.3 4.3 0 1 0 6 6l4-4m2-2 4-4a4.3 4.3 0 1 0-6-6l-4 4" />
+      </symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24">
+        <path d="M20 6v5h-5M4 18v-5h5m-5 0a8 8 0 0 0 15 3M20 11A8 8 0 0 0 5 8" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="m12 1 2.97 7.1L23 9.23l-5.95 5.22L18.8 22 12 17.95 5.2 22l1.75-7.55L1 9.23 9.03 8.1Z" />
+      </symbol>
+      <symbol id="i-logo" viewBox="0 0 50 56">
+        <path
+          d="M25 0 27 6l6 .5-5 3.7 1.9 6.1-4.9-3.8-5 3.8 2-6.1-5.1-3.7 6.1-.5Z"
+          fill="currentColor"
+          stroke="none"
+        />
+        <path
+          d="M24 16c-2.5 5-16 8.5-8 9 3 .2 13-4 16-4.7C31 25 8 30 8 34c0 4.3 28-5.3 30-5 0 3.6-35 11.2-35 16.6C3 51 44 36 46 39c1.8 2.7-19.6 9.4-20.6 15"
+          stroke-width="2.2"
+        />
+        <path d="M7 20v7m-3.5-3.5h7M42 14v7m-3.5-3.5h7M39 46v8m-4-4h8" stroke-width="1.6" />
+      </symbol>
+    </svg>
+    <main class="scene" id="scene" data-palette="0">
+      <picture class="mountains"
+        ><source
+          media="(max-width: 650px) and (orientation: portrait)"
+          srcset="assets/valley-mobile.webp" />
+        <img src="assets/midnight.webp" id="valley" alt="" fetchpriority="high"
+      /></picture>
+      <div class="shade"></div>
+      <div class="pine" id="pine">
+        <div class="pool"></div>
+        <picture
+          ><source media="(max-width: 600px)" srcset="assets/fir-mobile.webp" />
+          <img src="assets/fir.webp" id="fir" alt="" fetchpriority="high"
+        /></picture>
+        <span class="starlight"></span>
+        <button
+          type="button"
+          class="touch-tree"
+          id="treeTouch"
+          aria-label="向圣诞树许愿"
+          tabindex="-1"
+        ></button>
+      </div>
+      <canvas aria-hidden="true" id="sky"></canvas>
+      <header>
+        <div class="identity">
+          <svg class="logo icon" aria-hidden="true"><use href="#i-logo" /></svg>
+          <span class="brand">星愿圣诞</span>
+          <span class="author"><span>作者</span> 愿你如旧(黄躍华)</span>
+        </div>
+        <nav aria-label="圣诞小工具">
+          <button class="tool gift" id="gift" aria-label="拆开圣诞礼物" title="拆开圣诞礼物">
+            <svg class="icon"><use href="#i-gift" /></svg><span>圣诞礼物</span><i></i>
+          </button>
+          <button
+            class="tool music"
+            id="music"
+            aria-label="播放音乐"
+            aria-pressed="false"
+            title="播放音乐"
+          >
+            <svg class="icon"><use href="#i-music" /></svg
+            ><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button class="tool snow" id="snow" aria-label="关闭飘雪" aria-pressed="true" title="关闭飘雪">
+            <svg class="icon"><use href="#i-snow" /></svg>
+          </button>
+          <button class="tool full" id="full" aria-label="进入全屏" title="进入全屏" hidden>
+            <svg class="icon"><use href="#i-expand" /></svg>
+          </button>
+        </nav>
+      </header>
+
+      <div class="message">
+        <h1>
+          <span class="script" lang="en"
+            ><span class="merry">Merry</span> <span class="christmas">Christmas</span
+            ><i class="glint g1"></i><i class="glint g2"></i><i class="glint g3"></i
+          ></span>
+          <span class="chinese"><i></i>圣诞快乐<i></i></span>
+        </h1>
+        <p>愿今夜的星光，照亮你心底的愿望。</p>
+        <div class="actions">
+          <button class="pill primary" id="wish">
+            <svg class="icon"><use href="#i-wish" /></svg>许个心愿
+          </button>
+          <button class="pill secondary" id="write">
+            <svg class="icon"><use href="#i-mail" /></svg>写张贺卡
+          </button>
+        </div>
+      </div>
+
+      <footer>
+        <div class="countdown" role="timer" aria-label="圣诞倒计时">
+          <span class="counter-label"
+            ><svg class="icon"><use href="#i-time" /></svg
+            ><span id="counterLabel">圣诞倒计时</span></span
+          >
+          <span class="clock" id="clock"
+            ><span><b id="days">00</b>天</span><i>:</i><span><b id="hours">00</b>时</span><i>:</i
+            ><span><b id="minutes">00</b>分</span><i>:</i><span><b id="seconds">00</b>秒</span></span
+          >
+        </div>
+        <div class="switcher" role="group" aria-label="切换圣诞主题">
+          <button id="prev" aria-label="上一个主题">
+            <svg class="icon"><use href="#i-prev" /></svg>
+          </button>
+          <span id="themeName" aria-live="polite">鎏金星夜</span>
+          <button id="next" aria-label="下一个主题">
+            <svg class="icon"><use href="#i-next" /></svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <dialog id="dialog" aria-labelledby="panelTitle">
+      <button class="close icon-btn" aria-label="关闭">
+        <svg class="icon"><use href="#i-x" /></svg>
+      </button>
+      <div id="inside"></div>
+      <div class="notice" role="status"></div>
+    </dialog>
+    <div id="notice" class="notice" role="status"></div>
+    <template id="wishForm">
+      <div class="emblem">
+        <svg class="icon"><use href="#i-wish" /></svg>
+      </div>
+      <h2 id="panelTitle">许个心愿</h2>
+      <p class="hint">把愿望写给星星，挂在圣诞树上。</p>
+      <form>
+        <label class="message-field">
+          <textarea
+            name="wish"
+            maxlength="80"
+            placeholder="这个圣诞节，我希望……"
+            aria-label="我的心愿"
+            required
+          ></textarea
+          ><small><span class="amount">0</span> / 80</small></label
+        >
+        <button class="pill primary">
+          <svg class="icon"><use href="#i-star" /></svg>点亮心愿
+        </button>
+      </form>
+      <p class="privacy">心愿只保存在当前浏览器，清除网站数据后会消失。</p>
+      <button type="button" class="plain" id="historyBtn" hidden>查看我的心愿</button>
+    </template>
+    <template id="historyPanel">
+      <div class="emblem">
+        <svg class="icon"><use href="#i-star" /></svg>
+      </div>
+      <h2 id="panelTitle">我的心愿</h2>
+      <div class="saved"></div>
+      <button class="pill primary" id="again">再许一个心愿</button>
+    </template>
+    <template id="writeForm">
+      <div class="emblem">
+        <svg class="icon"><use href="#i-mail" /></svg>
+      </div>
+      <h2 id="panelTitle">写张贺卡</h2>
+      <form>
+        <label
+          >送给<input type="text" name="dear" maxlength="16" placeholder="亲爱的朋友" autocomplete="off"
+        /></label>
+        <label
+          ><span class="field-title"
+            >祝福语<button class="plain shuffle" type="button">
+              <svg class="icon"><use href="#i-swap" /></svg>换一句
+            </button></span
+          >
+          <span class="message-field">
+            <textarea
+              name="greeting"
+              maxlength="72"
+              rows="3"
+              placeholder="写下你想说的话……"
+              required
+            ></textarea
+            ><small><span class="amount"></span> / 72</small></span
+          >
+        </label>
+        <label
+          >署名<input
+            type="text"
+            name="signed"
+            maxlength="16"
+            placeholder="一位想念你的人"
+            autocomplete="off"
+        /></label>
+        <button class="pill primary">
+          <svg class="icon"><use href="#i-mail" /></svg>生成贺卡
+        </button>
+      </form>
+      <p class="privacy">分享链接含贺卡内容，拿到链接的人都能查看。</p>
+    </template>
+    <template id="previewPanel">
+      <h2 id="panelTitle">圣诞贺卡</h2>
+      <div class="postcard"><img alt="圣诞贺卡，可长按保存" /></div>
+      <div class="preview-buttons">
+        <button class="pill secondary" id="save">
+          <svg class="icon"><use href="#i-save" /></svg>保存图片</button
+        ><button class="pill primary" id="copy">
+          <svg class="icon"><use href="#i-link" /></svg>复制链接
+        </button>
+      </div>
+      <input class="fallback" aria-label="复制这个贺卡链接" type="text" readonly hidden />
+      <button class="plain revise"></button>
+    </template>
+    <template id="giftPanel">
+      <h2 id="panelTitle">你的圣诞礼物</h2>
+      <button class="box" aria-label="打开礼物"><img src="assets/present.svg" alt="" /></button>
+      <p class="gift-intro">有一份惊喜在等你。</p>
+      <button class="pill primary" id="openGift">
+        <svg class="icon"><use href="#i-gift" /></svg>拆开礼物
+      </button>
+    </template>
+    <template id="fortunePanel">
+      <div class="emblem">
+        <svg class="icon"><use href="#i-gift" /></svg>
+      </div>
+      <p class="hint">你拆到了一份</p>
+      <h2 id="panelTitle"></h2>
+      <p class="quote"></p>
+      <button class="pill primary" id="sendGift">
+        <svg class="icon"><use href="#i-mail" /></svg>做成贺卡
+      </button>
+      <button class="plain" id="moreGift">再拆一份</button>
+    </template>
+  </body>
+</html>
