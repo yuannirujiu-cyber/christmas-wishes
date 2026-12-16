@@ -72,11 +72,19 @@ def main():
                 date,
             )
             assert expected == actual, (expected, actual)
-        page.click("#music")
+        # Autoplay may be blocked. The first non-music click should always leave it playing.
+        page.click(".author")
+        page.wait_for_function(
+            "() => { const a = document.querySelector('#musicBox'); return !a.paused && a.currentTime > 0 }"
+        )
         expect(page.locator("#music")).to_have_attribute("aria-pressed", "true")
         page.click("#music")
         expect(page.locator("#music")).to_have_attribute("aria-pressed", "false")
         page.click("#snow")
+        assert page.locator("#musicBox").evaluate("audio=>audio.paused && audio.loop")
+        page.click("#music")
+        expect(page.locator("#music")).to_have_attribute("aria-pressed", "true")
+        page.click("#music")
         expect(page.locator("#snow")).to_have_attribute("aria-pressed", "false")
         page.click("#next")
         expect(page.locator("#themeName")).to_have_text("冰雪晴蓝")

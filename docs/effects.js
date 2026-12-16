@@ -210,18 +210,3 @@ const night = (() => {
   resize();
   return { setStars, makeWish, celebrate, setSnow, quiet };
 })();
-
-// The browser loads the local recording only after an explicit user gesture.
-const musicBox = (() => {
-  const sound = new Audio();
-  sound.preload = 'none';
-  sound.loop = true;
-  sound.src = 'assets/music-box.mp3';
-  sound.addEventListener('pause', () => setTool(document.querySelector('#music'), '播放音乐', false));
-  async function toggle() {
-    if (sound.paused) await sound.play();
-    else sound.pause();
-    return !sound.paused;
-  }
-  return { toggle };
-})();

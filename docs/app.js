@@ -84,18 +84,56 @@ $('#snow').onclick = () => {
   storage.write('noel.snow', next);
   notify(next ? '已开启飘雪' : '已关闭飘雪', 1500);
 };
-$('#music').onclick = async function () {
-  this.disabled = true;
-  try {
-    const active = await musicBox.toggle();
-    setTool(this, active ? '暂停音乐' : '播放音乐', active);
-    notify(active ? '八音盒 · We Wish You a Merry Christmas' : '音乐已暂停');
-  } catch {
-    notify('浏览器未能播放音乐，请检查声音权限。');
-  } finally {
-    this.disabled = false;
+function initMusic() {
+  const sound = $('#musicBox');
+  const button = $('#music');
+  const gestures = ['click', 'touchend', 'keydown'];
+
+  function stopWaiting() {
+    for (const type of gestures) document.removeEventListener(type, onGesture, true);
   }
-};
+  function onGesture(event) {
+    // Let the music button handle its own tap so it can't immediately undo playback.
+    if (!event.isTrusted || button.contains(event.target)) return;
+    if (
+      event.type === 'keydown' &&
+      (event.key === 'Escape' || event.metaKey || event.ctrlKey || event.altKey)
+    )
+      return;
+    stopWaiting();
+    play();
+  }
+  async function play(autoplay = false) {
+    try {
+      await sound.play();
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      if (autoplay && error.name === 'NotAllowedError') {
+        // Keep the real play state visible until a gesture permits audible playback.
+        for (const type of gestures)
+          document.addEventListener(type, onGesture, { capture: true, passive: true });
+      } else {
+        notify('浏览器未能播放音乐，请检查声音权限。');
+      }
+    }
+  }
+  sound.addEventListener('playing', () => {
+    stopWaiting();
+    setTool(button, '暂停音乐', true);
+  });
+  sound.addEventListener('pause', () => setTool(button, '播放音乐', false));
+  button.onclick = () => {
+    stopWaiting();
+    if (sound.paused) play();
+    else {
+      sound.pause();
+      notify('音乐已暂停');
+    }
+  };
+  play(true);
+}
+initMusic();
+
 if (document.fullscreenEnabled) {
   const btn = $('#full');
   btn.hidden = false;
