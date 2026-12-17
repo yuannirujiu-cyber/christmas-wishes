@@ -1,6 +1,6 @@
 # 星愿圣诞 · Merry Christmas
 
-**作者：愿你如旧(黄躍华)**
+**作者：愿你如旧**
 
 [打开圣诞小镇](https://yuannirujiu-cyber.github.io/christmas-wishes/) · [手机预览](preview/mobile.jpg) · [手机扫码](preview/visit.png)
 

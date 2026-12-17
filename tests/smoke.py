@@ -32,7 +32,7 @@ def main():
         )
         page.set_default_timeout(15000)
         page.goto(args.url, wait_until="networkidle", timeout=60000)
-        expect(page.locator(".author")).to_contain_text("愿你如旧(黄躍华)")
+        expect(page.locator(".author")).to_have_text("作者：愿你如旧")
         assert page.evaluate("document.fonts.check('48px Vibes', 'Merry Christmas')")
         assert page.evaluate("[...document.images].every(img=>img.naturalWidth>0)")
         for size in [(1440, 900), (1024, 768), (820, 1180), (375, 667), (320, 568), (844, 390)]:
